@@ -13,7 +13,7 @@ OpenJDK Runtime Environment (Alibaba Dragonwell Standard Edition)-21.0.2.0.2+13-
 OpenJDK 64-Bit Server VM (Alibaba Dragonwell Standard Edition)-21.0.2.0.2+13-GA (build 21.0.2.0.2, mixed mode, sharing)
 
 ```
-# 提交记录
+## 提交记录
 |                                    summary                                     |                                  cr                                   |
 |--------------------------------------------------------------------------------|-----------------------------------------------------------------------|
 |[Misc] Update version                                                           |[Issue#1]( https://github.com/dragonwell-project/dragonwell21/issues/1)|
