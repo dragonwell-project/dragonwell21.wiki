@@ -1,3 +1,32 @@
+# 21.0.5.0.5+9
+```
+openjdk version "21.0.5.0.5" 2024-10-15
+OpenJDK Runtime Environment (Alibaba Dragonwell Extended Edition)-21.0.5.0.5+9-GA (build 21.0.5.0.5)
+OpenJDK 64-Bit Server VM (Alibaba Dragonwell Extended Edition)-21.0.5.0.5+9-GA (build 21.0.5.0.5, mixed mode, sharing)
+
+```
+## 特性
+### Backport
+#### Compiler
+- 8329332:,8329433,8331087: 减少NMethod在CodeCache中的大小
+- 8339063: 对于仅支持128 bit的SVE架构，无需验证native call是否修改了当前进程的Vector Length
+- 8333334: 使支配计算结果更为精确，以优化逃逸分析中的标量替换流程
+#### Runtime
+- 8322149: 简化 ConcurrentHashMap 的拷贝构造流程以优化性能
+## 提交记录
+|                                                    summary                                                    |                                    cr                                     |
+|---------------------------------------------------------------------------------------------------------------|---------------------------------------------------------------------------|
+|[Misc] Update version                                                                                          |[Issue#1]( https://github.com/dragonwell-project/dragonwell21/issues/1)    |
+|[Lilliput] Test fix for EATests after backport                                                                 |[Issue#132]( https://github.com/dragonwell-project/dragonwell21/issues/132)|
+|[Lilliput] Fix CDSPluginTest.java jlink not using COH                                                          |[Issue#128]( https://github.com/dragonwell-project/dragonwell21/issues/128)|
+|[JIT] Backport changes to reduce nmethod size in code cache                                                    |[Issue#88]( https://github.com/dragonwell-project/dragonwell21/issues/88)  |
+|[Backport] 8339063: [aarch64] Skip verify_sve_vector_length after native calls if SVE supports 128 bits VL only|[Issue#106]( https://github.com/dragonwell-project/dragonwell21/issues/106)|
+|[Backport] 8333334: C2: Make result of `Node::dominates` more precise to enhance scalar replacement            |[Issue#104]( https://github.com/dragonwell-project/dragonwell21/issues/104)|
+|[Backport] 8322149: ConcurrentHashMap smarter presizing for copy constructor and putAll                        |[Issue#101]( https://github.com/dragonwell-project/dragonwell21/issues/101)|
+|[Misc] Add make.sh                                                                                             |[Issue#99]( https://github.com/dragonwell-project/dragonwell21/issues/99)  |
+|[Misc] Add globals_ext.hpp for Dragonwell specific flags                                                       |[Issue#93]( https://github.com/dragonwell-project/dragonwell21/issues/93)  |
+
+
 # 21.0.4.0.4+7
 ```
 openjdk version "21.0.4.0.4" 2024-07-16
