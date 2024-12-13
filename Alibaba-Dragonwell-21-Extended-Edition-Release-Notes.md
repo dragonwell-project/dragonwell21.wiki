@@ -8,9 +8,13 @@ OpenJDK 64-Bit Server VM (Alibaba Dragonwell Extended Edition)-21.0.5.0.5+9-GA (
 ## Feature
 ### Backport
 #### Compiler
-- 8329332:,8329433,8331087: Reduce nmethod size in CodeCache
+- 8329332,8329433,8331087: Reduce nmethod size in CodeCache
 - 8339063: For SVE architecture that only supports 128 bit, there is no need to verify whether the native call modifies the Vector Length of the current process.
 - 8333334: Make result of `Node::dominates` more precise to enhance scalar replacement.
+#### Lilliput
+- 8318015, 8319778, 8319773, 8324881: Fix inflation-related bugs in LM_LIGHTWEIGHT locking mode, which is used by UseCompactObjectHeaders
+- 8319796, 8329091, 8329757: Don't always inflate LM_LIGHTWEIGHT monitors upon reentrant locking, reducing GC pauses for deflation
+- 8340906: Generate CDS archive for UseCompactObjectHeaders
 #### Runtime
 - 8322149: ConcurrentHashMap smarter presizing for copy constructor and putAll
 ## Commit logs
