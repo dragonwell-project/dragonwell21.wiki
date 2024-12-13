@@ -8,9 +8,13 @@ OpenJDK 64-Bit Server VM (Alibaba Dragonwell Extended Edition)-21.0.5.0.5+9-GA (
 ## 特性
 ### Backport
 #### Compiler
-- 8329332:,8329433,8331087: 减少NMethod在CodeCache中的大小
+- 8329332,8329433,8331087: 减少NMethod在CodeCache中的大小
 - 8339063: 对于仅支持128 bit的SVE架构，无需验证native call是否修改了当前进程的Vector Length
 - 8333334: 使支配计算结果更为精确，以优化逃逸分析中的标量替换流程
+#### Lilliput
+- 8318015, 8319778, 8319773, 8324881: 修复对象头压缩所使用的LM_LIGHTWEIGHT模式monitor的inflation相关的问题
+- 8319796, 8329091, 8329757: 使LM_LIGHTWEIGHT模式monitor的reentrant locking可以不再inflate以提升性能 (比如减少GC暂停时deflate开销)
+- 8340906: 生产对象头压缩的CDS archive
 #### Runtime
 - 8322149: 简化 ConcurrentHashMap 的拷贝构造流程以优化性能
 ## 提交记录
