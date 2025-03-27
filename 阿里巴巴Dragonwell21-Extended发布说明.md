@@ -1,3 +1,26 @@
+# 21.0.6.0.6+7
+```
+openjdk version "21.0.6.0.6" 2025-01-21
+OpenJDK Runtime Environment (Alibaba Dragonwell Extended Edition)-21.0.6.0.6+7-GA (build 21.0.6.0.6)
+OpenJDK 64-Bit Server VM (Alibaba Dragonwell Extended Edition)-21.0.6.0.6+7-GA (build 21.0.6.0.6, mixed mode, sharing)
+
+```
+## 特性
+### JIT
+#### AArch64
+- 优化ZGC使用的nmethod entry barrier中的内存屏障指令, 使用-XX:+ReplaceLLMemBarWithLoadAcquire开启优化 (默认关)
+### Backport
+#### Runtime
+- 8333893, 8336831, 8336856, 8338930: 优化字符串拼接运算符'+', String.concat(), StringBuilder的appendNull() 和append(boolean) 的性能
+## 提交记录
+|                                summary                                |                                    cr                                     |
+|-----------------------------------------------------------------------|---------------------------------------------------------------------------|
+|[Misc] Update version                                                  |[Issue#1]( https://github.com/dragonwell-project/dragonwell21/issues/1)    |
+|[JIT] Replace LoadLoad membar with load-acquire                        |[Issue#174]( https://github.com/dragonwell-project/dragonwell21/issues/174)|
+|[Lilliput] Test fix for EATests after backport                         |[Issue#132]( https://github.com/dragonwell-project/dragonwell21/issues/132)|
+|[Backport]String concatenation & StringBuilder appendNull/appendBoolean|[CR#160](https://github.com/dragonwell-project/dragonwell21/pull/160)      |
+
+
 # 21.0.5.0.5+9
 ```
 openjdk version "21.0.5.0.5" 2024-10-15
