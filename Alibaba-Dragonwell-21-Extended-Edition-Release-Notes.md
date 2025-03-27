@@ -1,3 +1,26 @@
+# 21.0.6.0.6+7
+```
+openjdk version "21.0.6.0.6" 2025-01-21
+OpenJDK Runtime Environment (Alibaba Dragonwell Extended Edition)-21.0.6.0.6+7-GA (build 21.0.6.0.6)
+OpenJDK 64-Bit Server VM (Alibaba Dragonwell Extended Edition)-21.0.6.0.6+7-GA (build 21.0.6.0.6, mixed mode, sharing)
+
+```
+## Feature
+### JIT
+#### AArch64
+- Optimize the memory barrier instructions used in ZGC's nmethod entry barrier, enabled via -XX:+ReplaceLLMemBarWithLoadAcquire (off by default)
+### Backport
+#### Runtime
+- 8333893, 8336831, 8336856, 8338930: Optimize performance of String concat operator '+', String.concat(), StringBuilder's appendNull() and append(boolean)
+## Commit logs
+|                                summary                                |                                    cr                                     |
+|-----------------------------------------------------------------------|---------------------------------------------------------------------------|
+|[Misc] Update version                                                  |[Issue#1]( https://github.com/dragonwell-project/dragonwell21/issues/1)    |
+|[JIT] Replace LoadLoad membar with load-acquire                        |[Issue#174]( https://github.com/dragonwell-project/dragonwell21/issues/174)|
+|[Lilliput] Test fix for EATests after backport                         |[Issue#132]( https://github.com/dragonwell-project/dragonwell21/issues/132)|
+|[Backport]String concatenation & StringBuilder appendNull/appendBoolean|[CR#160](https://github.com/dragonwell-project/dragonwell21/pull/160)      |
+
+
 # 21.0.5.0.5+9
 ```
 openjdk version "21.0.5.0.5" 2024-10-15
