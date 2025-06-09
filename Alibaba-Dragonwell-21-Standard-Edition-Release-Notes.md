@@ -1,3 +1,17 @@
+# 21.0.7.0.7+6
+```
+openjdk version "21.0.7.0.7" 2025-04-15
+OpenJDK Runtime Environment (Alibaba Dragonwell Standard Edition)-21.0.7.0.7+6-GA (build 21.0.7.0.7)
+OpenJDK 64-Bit Server VM (Alibaba Dragonwell Standard Edition)-21.0.7.0.7+6-GA (build 21.0.7.0.7, mixed mode, sharing)
+
+```
+## Commit logs
+|             summary              |                                    cr                                     |
+|----------------------------------|---------------------------------------------------------------------------|
+|[Misc] Update version             |[Issue#1]( https://github.com/dragonwell-project/dragonwell21/issues/1)    |
+|[Misc] Fix the divergent test code|[Issue#236]( https://github.com/dragonwell-project/dragonwell21/issues/236)|
+
+
 # 21.0.6.0.6+7
 ```
 openjdk version "21.0.6.0.6" 2025-01-21
