@@ -172,9 +172,28 @@ JTune是AI增强版包含的一个重磅工具，区别于传统的固定规则�
 JTune目前支持智能调整G1 GC的G1NewSizePercent和G1MaxNewSizePercent两项参数，通过控制年轻代比例，在尽可能保持RT的情况下，提升吞吐量。除此之外，JTune还支持根据GC行为智能推荐Java堆大小，即-Xmx参数的值。
 
 使用JTune的步骤：
+1. 环境配置。因为JTune依赖Python的机器学习库，需要如下的Python环境：
+* Python 3.12.x: 因为使用了Cython将python代码编译为C代码，有严格的版本要求，必须符合是Python 3.12的大版本。
+* scikit-learn==1.7.1 
+* pandas==2.3.2
+* matplotlib==3.10.5
+* mkl==2023.1.0 
+* mkl-service==2.4.0
+* mkl_fft==1.3.11
+* mkl_random==1.2.8
+* optuna==4.2.1
 
-1. 通过设置Java应用启动参数开启JFR，或在应用执行过程中使用jcmd命令采样。
-2. 获得JFR文件后，执行`jtune output.jfr --feature=G1GC`命令，耐心等待几分钟，即可得到推荐的GC参数。
+JTune在执行时会首先检测当前环境是否符合需求。如果不符合，则会提示用户需要配置环境。为了简化用户操作，我们提供了一键式的环境安装脚本：`[Dragonwell21_HOME]/lib/ai-ext/jtune/setup_conda.sh`。这里的`[Dragonwell21_HOME]`是指Dragonwell 21 AI-Extension版本JDK的根目录。用户准备好conda后，只需执行该脚本即可完成虚拟环境创建和依赖库安装的全部工作。
+
+2. 获取应用的GC采样数据。JTune支持JFR和GC日志两种数据源。通过设置Java应用启动参数开启JFR，或者GC日志输出即可。
+3. 获得采样文件后，执行`jtune --profile=[采样文件] --feature=G1GC[:机器学习参数]`命令，耐心等待几分钟，即可得到推荐的GC参数。
+* 采样文件：可以是JFR文件，如xxx.jfr；也可以是GC日志文件，如xxx-gc.log。请注意文件类型必须与后缀名相匹配。
+* 机器学习参数：JTune调整机器学习行为的参数，多个参数之间用逗号分隔。如`--feature=G1GC:a=xxx,b=xxx,c=xxx`。可用的参数有:
+  * window-coefficient：预处理数据时窗口化数据的大小。表示以多少倍的GC平均间隔时间为窗口大小，默认为5。如果采样的GC数据较少时，可以降低此参数，以获得较多的训练数据。
+  * window-slide-ratio：预处理数据时窗口滑动距离占窗口的比例，是(0,1]的小数，默认为0.5。当采样的GC数据较少时，可以降低该参数，以获得较多的训练数据。
+  * begin和end：可以通过设置begin和end的时间点以截取部分数据。它们都是相对于采样数据中第一次GC的相对时间，以毫秒为单位。
+  * png：将采样的GC数据和调优结果可视化为png图像输出，保存在此参数指定的路径。
+  * log-path：调优日志路径。调优的日志默认保存在$HOME/jtune_logs/目录，可以通过此参数更改日志位置。
 
 # 兼容性与支持
 
