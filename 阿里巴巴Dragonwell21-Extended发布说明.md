@@ -1,3 +1,52 @@
+# 21.0.8.0.8+9
+```
+openjdk version "21.0.8.0.8" 2025-07-15
+OpenJDK Runtime Environment (Alibaba Dragonwell Extended Edition)-21.0.8.0.8+9-GA (build 21.0.8.0.8)
+OpenJDK 64-Bit Server VM (Alibaba Dragonwell Extended Edition)-21.0.8.0.8+9-GA (build 21.0.8.0.8, mixed mode, sharing)
+
+```
+## 特性
+### AI Extension
+- 支持 AI Extension（AI 增强版）特性，专为 AI 负载、AIOps 等场景设计，为传统 JVM 增加 AI 能力，实现更高的性能和更好的可维护性。
+特性说明：https://github.com/dragonwell-project/dragonwell21/wiki/Dragonwell-21-AI%E2%80%90Extension-user-guide
+### Runtime
+#### cgroup
+- 修复在Linux 3.10上cgroup v1无法识别容器中分分配cpu核数
+### JIT
+- 在code cache中引入"NonProfiledHotCodeHeap"区域。将热点方法集中分配到这块独立代码区，可以有效降低branch misprediction以及icache miss导致的pipeline stall。通过-XX:NonProfiledHotCodeHeapSize= 指定区域大小，-XX:CompilerDirectivesFile=指定热点方法
+- 修复寄存器分配计算live-in set的问题，提升性能（JDK-8345287）
+## 提交记录
+|                                                         summary                                                          |                                    cr                                     |
+|--------------------------------------------------------------------------------------------------------------------------|---------------------------------------------------------------------------|
+|[JIT] Update AI-Extension interface to simplify the implementation of extension units                                     |[Issue#266]( https://github.com/dragonwell-project/dragonwell21/issues/266)|
+|[JIT] Fix AI-Extension unit test initialization issue                                                                     |[Issue#261]( https://github.com/dragonwell-project/dragonwell21/issues/261)|
+|[Misc] Make UseAIExtension and AIExtensionUnit experimental options.                                                      |[Issue#260]( https://github.com/dragonwell-project/dragonwell21/issues/260)|
+|[Misc] Missing SegmentedCodeCache in some testcases                                                                       |[Issue#257]( https://github.com/dragonwell-project/dragonwell21/issues/257)|
+|[Misc] Update version                                                                                                     |[Issue#1]( https://github.com/dragonwell-project/dragonwell21/issues/1)    |
+|Merge pull request #256 from dragonwell-project/dragonwell_extended-21.0.8.0.8+9                                          |[CR#256](https://github.com/dragonwell-project/dragonwell21/pull/256)      |
+|[JIT] Introduce AI-Extension                                                                                              |[Issue#254]( https://github.com/dragonwell-project/dragonwell21/issues/254)|
+|[Backport] 8360533: ContainerRuntimeVersionTestUtils fromVersionString fails with some docker versions                    |[Issue#247]( https://github.com/dragonwell-project/dragonwell21/issues/247)|
+|[Backport] 8354475: TestDockerMemoryMetricsSubgroup.java fails with exitValue = 1                                         |[Issue#247]( https://github.com/dragonwell-project/dragonwell21/issues/247)|
+|[Backport] 8352926: New test TestDockerMemoryMetricsSubgroup.java fails                                                   |[Issue#247]( https://github.com/dragonwell-project/dragonwell21/issues/247)|
+|[Backport] 8351382: New test containers/docker/TestMemoryWithSubgroups.java is failing                                    |[Issue#247]( https://github.com/dragonwell-project/dragonwell21/issues/247)|
+|[Backport] 8343191: Cgroup v1 subsystem fails to set subsystem path                                                       |[Issue#247]( https://github.com/dragonwell-project/dragonwell21/issues/247)|
+|[Backport] 8322420: [Linux] cgroup v2: Limits in parent nested control groups are not detected                            |[Issue#247]( https://github.com/dragonwell-project/dragonwell21/issues/247)|
+|Backport] 8339148: Make os::Linux::active_processor_count() public                                                        |[Issue#247]( https://github.com/dragonwell-project/dragonwell21/issues/247)|
+|[Backport] 8331560: Refactor Hotspot container detection code so that subsystem delegates to controllers                  |[Issue#247]( https://github.com/dragonwell-project/dragonwell21/issues/247)|
+|[Backport] 8261242: [Linux] OSContainer::is_containerized() returns true when run outside a container                     |[Issue#247]( https://github.com/dragonwell-project/dragonwell21/issues/247)|
+|[Backport] 8333326: Linux Alpine build fails after 8302744                                                                |[Issue#247]( https://github.com/dragonwell-project/dragonwell21/issues/247)|
+|[Backport] 8333200: Test containers/docker/TestPids.java fails Limit value -1 is not accepted as unlimited                |[Issue#247]( https://github.com/dragonwell-project/dragonwell21/issues/247)|
+|[Backport] 8302744: Refactor Hotspot container detection code                                                             |[Issue#247]( https://github.com/dragonwell-project/dragonwell21/issues/247)|
+|[Backport] 8327946: containers/docker/TestJFREvents.java fails when host kernel config vm.swappiness=0 after JDK-8325139  |[Issue#247]( https://github.com/dragonwell-project/dragonwell21/issues/247)|
+|[Backport] 8325139: JFR SwapSpace event - add free swap space information on Linux when running in a container environment|[Issue#247]( https://github.com/dragonwell-project/dragonwell21/issues/247)|
+|[Backport] 8324287: Record total and free swap space in JFR                                                               |[Issue#247]( https://github.com/dragonwell-project/dragonwell21/issues/247)|
+|[Backport] 8313083: Print 'rss' and 'cache' as part of the container information                                          |[Issue#247]( https://github.com/dragonwell-project/dragonwell21/issues/247)|
+|[JIT] Fix compilation issues about native acceleration                                                                    |[Issue#252]( https://github.com/dragonwell-project/dragonwell21/issues/252)|
+|[JIT] Static code reorder: allocate hottest methods into new code heap "NonProfiledHotCodeHeap"                           |[Issue#248]( https://github.com/dragonwell-project/dragonwell21/issues/248)|
+|[JIT] Introduce native acceleration                                                                                       |[Issue#245]( https://github.com/dragonwell-project/dragonwell21/issues/245)|
+|[Backport] 8345287: C2: live in computation is broken                                                                     |[Issue#240]( https://github.com/dragonwell-project/dragonwell21/issues/240)|
+
+
 # 21.0.6.0.6+7
 ```
 openjdk version "21.0.6.0.6" 2025-01-21
