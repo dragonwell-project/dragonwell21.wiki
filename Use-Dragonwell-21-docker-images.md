@@ -5,7 +5,7 @@ ${DRAGONWELL_VERSION}-${EDITION}-${OPT}-${OS}(-slim)?
 ```
 - DOCKER REPOSITORY: dragonwell-registry.cn-hangzhou.cr.aliyuncs.com/dragonwell/dragonwell or registry.hub.docker.com/alibabadragonwell/dragonwell
 - DRAGONWELL_VERSION: such as 21.0.1.0.1.12, you can also write the latest version number 21 which will point to the latest version.
-- EDITION: standard
+- EDITION: extended/standard
 - OPT: ga\d+
 - OS: anolis/centos/ubuntu/alpine
 - slim: the image whose tag has -slim postfix is specially trimmed for smaller image size, and its functionality may be incomplete for your application
@@ -13,10 +13,10 @@ ${DRAGONWELL_VERSION}-${EDITION}-${OPT}-${OS}(-slim)?
 # Current supported platforms
 | Dragonwell | OS | Architecture | Edition |
 | -- | -- | -- | -- |
-| 17 | centos | amd64,arm64 | standard |
-| 17 |ubuntu | amd64,arm64 | standard |
-| 17 |anolis | amd64,arm64 | standard |
-| 17 |alpine | amd64,arm64 | standard |
+| 21 | centos | amd64,arm64 | extended/standard |
+| 21 |ubuntu | amd64,arm64 | extended/standard |
+| 21 |anolis | amd64,arm64 | extended/standard |
+| 21 |alpine | amd64,arm64 | extended/standard |
 
 # List of Dragonwell images
 https://hub.docker.com/r/alibabadragonwell/dragonwell/tags
@@ -27,7 +27,7 @@ https://github.com/dragonwell-releng/dragonwell-containers
 # Pull the image
 For example(if the current latest version is 21.0.1.0.1+12:
 ```
-# 17.0.4.0.4.8-extended-ga-anolis
+# 21.0.1.0.1.12-extended-ga-anolis
 docker pull dragonwell-registry.cn-hangzhou.cr.aliyuncs.com/dragonwell/dragonwell:21
 docker pull dragonwell-registry.cn-hangzhou.cr.aliyuncs.com/dragonwell/dragonwell:21-anolis
 docker pull dragonwell-registry.cn-hangzhou.cr.aliyuncs.com/dragonwell/dragonwell:21-standard-ga-anolis
