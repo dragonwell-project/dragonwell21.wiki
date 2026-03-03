@@ -1,3 +1,25 @@
+# 21.0.10.0.10+7
+```
+openjdk version "21.0.10.0.10" 2026-01-20
+OpenJDK Runtime Environment (Alibaba Dragonwell Extended Edition)-21.0.10.0.10+7-GA (build 21.0.10.0.10)
+OpenJDK 64-Bit Server VM (Alibaba Dragonwell Extended Edition)-21.0.10.0.10+7-GA (build 21.0.10.0.10, mixed mode, sharing)
+
+```
+## 特性
+### JIT
+#### AI-Ext
+- 升级AI-Extension特性，支持AI-Ext插件读取对象字段、获得JVM内存布局等。新版AI-Extension支持更多Spark大数据优化，可将Spark 4.0 TPC-DS性能提升5%+。
+## 提交记录
+|                                summary                                 |                                    cr                                     |
+|------------------------------------------------------------------------|---------------------------------------------------------------------------|
+|[Misc] Update version                                                   |[Issue#1]( https://github.com/dragonwell-project/dragonwell21/issues/1)    |
+|[JIT] Fix test issues about jtune                                       |[Issue#302]( https://github.com/dragonwell-project/dragonwell21/issues/302)|
+|[JIT] Fix issues about JVM flags in AI-Extension unit test              |[Issue#300]( https://github.com/dragonwell-project/dragonwell21/issues/300)|
+|[Misc] rename docker.support to container.support for TestJFREvents.java|[Issue#295]( https://github.com/dragonwell-project/dragonwell21/issues/295)|
+|[JIT] Introduce AI-Extension API version 2                              |[Issue#291]( https://github.com/dragonwell-project/dragonwell21/issues/291)|
+|[Misc] fix build fail on aarch64                                        |[Issue#293]( https://github.com/dragonwell-project/dragonwell21/issues/293)|
+
+
 # 21.0.9.0.9+10
 ```
 openjdk version "21.0.9.0.9" 2025-10-21
