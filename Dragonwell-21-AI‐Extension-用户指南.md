@@ -148,7 +148,7 @@ JTune 是 AI 增强版包含的一个重磅工具。区别于传统的固定规�
 
 JTune 目前支持智能调整 G1 GC 的 `G1NewSizePercent` 和 `G1MaxNewSizePercent` 两项参数，通过控制年轻代比例，在尽可能保持 RT 的情况下，提升吞吐量。除此之外，JTune 还支持根据 GC 行为智能推荐 Java 堆大小，即 `-Xmx` 参数的值。
 
-### JTune 使用方法
+JTune 使用方法：
 
 1. 配置运行环境。JTune 依赖 Python 的机器学习库，因此需要如下的运行环境：
    - Python 3.12.x: JTune 基于 Cython 将 Python 代码编译为 C 代码，因此 Python 版本必须严格符合 3.12.x。
