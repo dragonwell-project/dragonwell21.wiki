@@ -10,9 +10,8 @@ Alibaba Dragonwell 21 AI 增强版（AI-Extension）是基于 Dragonwell 21 Exte
 
 场景加速主要有两类形式：
 
-一、针对一些特定的应用例如 ElasticSearch 和 Spark，对于一些已知的耗时方法使用预先生成好的优化方法来替代 JIT 编译，可以直接获得最佳的生成代码。
-
-二、另一类是启用 Dragonwell 特定的优化，例如冷热代码分离等特性。减少非常规的 JVM 参数的使用，并简化使用方式。
+1. 针对一些特定的应用例如 ElasticSearch 和 Spark，对于一些已知的耗时方法使用预先生成好的优化方法来替代 JIT 编译，可以直接获得最佳的生成代码。
+2. 另一类是启用 Dragonwell 特定的优化，例如冷热代码分离等特性。减少非常规的 JVM 参数的使用，并简化使用方式。
 
 ## 适用场景
 
@@ -28,7 +27,7 @@ Alibaba Dragonwell 21 AI 增强版适用于以下场景：
 
 ## 安装与集成
 
-Dragonwell AI-Extension 是 Alibaba Dragonwell JDK 的扩展，本身基于 Dragonwell 21.0.8.0.8 或更新的版本。安装最新的 AI Extension 包，可以使用下面的命令：
+Dragonwell AI-Extension 是 Alibaba Dragonwell JDK 的扩展，本身基于 Dragonwell 21.0.8.0.8 或更新的版本。您可使用以下命令安装最新的 AI-Extension 包：
 
 ```shell
 yum install java-21-alibaba-dragonwell-ai-extension
@@ -39,7 +38,7 @@ yum install java-21-alibaba-dragonwell-ai-extension
 AI-Extension 优化主要基于我们开源的 Dragonwell 21 产品（21.0.8.0.8 及之后的版本），目前支持两个参数：
 
 - `-XX:+UseAIExtension`：这个参数用来启用 AI-Extension 能力，目前还是预览功能，需要配合 `-XX:+UnlockExperimentalVMOptions` 选项使用。随着系统的成熟，该选项将在后续版本中转为正式功能。
-- `-XX:AIExtensionUnit=xxx`：这个参数可以用来加载多不同场景的特定的加速库。
+- `-XX:AIExtensionUnit=xxx`：这个参数可以用来加载针对不同场景设计的特定的加速库。
 
 例如，要加速 ElasticSearch 8.17，用户可以添加以下参数：
 
