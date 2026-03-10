@@ -122,7 +122,7 @@ java -XX:+UnlockExperimentalVMOptions -XX:+UseAIExtension -XX:AIExtensionUnit=sp
 
 2. 实际运行
 
-   在采集热点并生成热点代码配置文件后，即可以再次启动java进程来优化java的代码布局。
+   在采集热点并生成热点代码配置文件后，即可再次启动 Java 进程来优化 JVM 的代码布局。
 
    插件参数说明
 
