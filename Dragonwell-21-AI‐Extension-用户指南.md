@@ -36,7 +36,7 @@ yum install java-21-alibaba-dragonwell-ai-extension
 
 ## 使用方式
 
-AI-Extension 优化主要基于我们开源的 Dragonwell 21 产品（21.0.8.0.8 及之后的版本），在这个版本中我们会引入两个参数：
+AI-Extension 优化主要基于我们开源的 Dragonwell 21 产品（21.0.8.0.8 及之后的版本），目前支持两个参数：
 
 - `-XX:+UseAIExtension`：这个参数用来启用 AI-Extension 能力，目前还是预览功能，需要配合 `-XX:+UnlockExperimentalVMOptions` 选项使用。随着系统的成熟，该选项将在后续版本中转为正式功能。
 - `-XX:AIExtensionUnit=xxx`：这个参数可以用来加载多不同场景的特定的加速库。
