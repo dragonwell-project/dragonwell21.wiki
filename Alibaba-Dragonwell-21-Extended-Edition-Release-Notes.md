@@ -1,3 +1,16 @@
+# 21.0.12.0.12+8
+```
+openjdk version "21.0.12.0.12" 2026-07-21
+OpenJDK Runtime Environment (Alibaba Dragonwell Extended Edition)-21.0.12.0.12+8-GA (build 21.0.12.0.12)
+OpenJDK 64-Bit Server VM (Alibaba Dragonwell Extended Edition)-21.0.12.0.12+8-GA (build 21.0.12.0.12, mixed mode, sharing)
+
+```
+## Commit logs
+|       summary       |                                  cr                                   |
+|---------------------|-----------------------------------------------------------------------|
+|[Misc] Update version|[Issue#1]( https://github.com/dragonwell-project/dragonwell21/issues/1)|
+
+
 # 21.0.11.0.11+10
 ```
 openjdk version "21.0.11.0.11" 2026-04-21
