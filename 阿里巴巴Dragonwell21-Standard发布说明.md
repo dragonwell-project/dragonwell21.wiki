@@ -1,19 +1,3 @@
-# 21.1.13.1.14+2
-```
-openjdk version "21.0.13.1.14" 2026-11-17
-OpenJDK Runtime Environment (Alibaba Dragonwell Standard Edition)-21.0.13.1.14+2-GA (build 21.0.13.1.14)
-OpenJDK 64-Bit Server VM (Alibaba Dragonwell Standard Edition)-21.0.13.1.14+2-GA (build 21.0.13.1.14, mixed mode, sharing)
-
-```
-## 特性
-### 修复 CVE-2026-114938
-- 阿里巴巴 Dragonwell 针对 OpenJDK 高危漏洞 CVE-2026-114938（Java4Shell）发布安全更新：Dragonwell 17.0.21.1.22+2、21.0.13.1.14+2、25.0.5.1.6+2 已修复该问题。该漏洞位于 HotSpot 的 AVX-512 VBMI Base64 解码 intrinsic 中，整数下溢可导致堆越界写；在支持 AVX-512 VBMI 的 x86-64 服务器上，攻击者可能利用该漏洞造成拒绝服务，甚至实现未经身份验证的远程代码执行；Dragonwell 8 和 11 不受影响。建议用户立即升级；如果无法立即升级，可以临时添加 `-XX:-UseBASE64Intrinsics` 关闭受影响路径，并在升级后移除该参数。
-## 提交记录
-|       summary       |                                  cr                                   |
-|---------------------|-----------------------------------------------------------------------|
-|[Misc] Update version|[Issue#1]( https://github.com/dragonwell-project/dragonwell21/issues/1)|
-
-
 # 21.0.13.1.14+2
 ```
 openjdk version "21.0.13.1.14" 2026-11-17
